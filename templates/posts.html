@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}All Posts{% endblock %}
+
+{% block content %}
+  <h2>All posts</h2>
+
+  {% if items %}
+    <div class="feed-grid">
+      {% for item in items %}
+        <article class="post">
+          <div class="post-header">
+            <span class="meta">{{ item.created_at | time_ago }}</span>
+          </div>
+
+          <h3><a href="{{ url_for('view_item', item_id=item.id) }}">{{ item.name }}</a></h3>
+
+          {% if item.image_url %}
+            <img class="thumb" src="{{ item.image_url }}" alt="post image">
+          {% endif %}
+
+          {% if item.caption %}
+            <p><em>{{ item.caption }}</em></p>
+          {% endif %}
+
+          <p>{{ item.description | truncate(160) }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No posts yet.</p>
+  {% endif %}
+{% endblock %}

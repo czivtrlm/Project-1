@@ -1,39 +1,130 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>{% block title %}Item Manager{% endblock %}</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-        }
-        input[type="text"], textarea {
-            width: 100%;
-            padding: 8px;
-            margin-bottom: 10px;
-        }
-        .item-list {
-            margin-top: 20px;
-        }
-        .item {
-            border: 1px solid #ddd;
-            padding: 10px;
-            margin-bottom: 10px;
-            border-radius: 4px;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Meme Logbook{% endblock %}</title>
+
+  <style>
+    /* Layout only: no fancy colors/shapes */
+    body { margin: 0; font-family: Arial, sans-serif; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      padding: 12px 16px;
+      border-bottom: 1px solid #ddd;
+      background: #fff;
+    }
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { font-weight: 700; text-decoration: none; color: inherit; }
+
+    .nav {
+      display: flex;
+      gap: 12px;
+      margin-right: 8px;
+    }
+    .nav a { text-decoration: none; color: inherit; }
+
+    .spacer { flex: 1; }
+
+    /* Optional search placeholder */
+    .search {
+      width: 320px;
+      max-width: 40vw;
+    }
+    .search input {
+      width: 100%;
+      padding: 6px 8px;
+    }
+
+    /* Main page layout: centered feed like Reddit */
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr minmax(520px, 720px) 1fr;
+      gap: 16px;
+    }
+    /* Only show center column content by default */
+    .center {
+      grid-column: 2;
+    }
+
+    /* If you want a right sidebar later, you can use .right */
+    .right {
+      grid-column: 3;
+    }
+
+    /* Mobile: single column */
+    @media (max-width: 900px) {
+      .page { grid-template-columns: 1fr; }
+      .center, .right { grid-column: 1; }
+      .search { width: 100%; max-width: none; }
+    }
+  .feed-grid { display: grid; gap: 12px; }
+  .post { padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+  .post-header { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .meta { font-size: 12px; opacity: 0.7; }
+
+  .post img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 10px 0;
+  }
+
+  /* optional: keep images from being super tall on feed pages */
+  .post .thumb {
+    max-height: 360px;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .post p { margin: 8px 0; }
+  .post a { text-decoration: none; }
+
+
+  </style>
 </head>
+
 <body>
-    <h1><a href="/">Item Manager</a></h1>
-    {% block content %}{% endblock %}
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{{ url_for('home') }}">Memey</a>
+
+      <nav class="nav">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('create_page') }}">Create</a>
+        <!-- add more later: <a href="/about">About</a> -->
+      </nav>
+
+      <div class="spacer"></div>
+
+      <!-- optional: keep or delete -->
+      <div class="search">
+        <form method="GET" action="{{ url_for('home') }}">
+          <input type="text" name="q" placeholder="Search (later)" />
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="center">
+      {% block content %}{% endblock %}
+    </section>
+
+    <!-- optional placeholder for later sidebar -->
+    <!-- <aside class="right">Sidebar later</aside> -->
+  </main>
 </body>
 </html>

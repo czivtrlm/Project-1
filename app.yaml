@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-runtime: python39
+runtime: python310
 entrypoint: gunicorn -b :$PORT main:app
 
 handlers:
@@ -28,4 +28,6 @@ handlers:
   script: auto
 
 env_variables:
-  GOOGLE_CLOUD_PROJECT: "software-engineering-2024"
+  GOOGLE_CLOUD_PROJECT: "zivs-project-485619"
+  BUCKET_NAME: "wkwktangshi"
+  ADMIN_TOKEN: "xP/59kN94^/jAqR"

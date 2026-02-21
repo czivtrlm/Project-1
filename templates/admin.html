@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin</title>
+</head>
+<body>
+  <h1>Admin</h1>
+<form action="{{ url_for('wipe_items') }}" method="POST"
+      onsubmit="return confirm('Delete ALL items?');">
+  <input type="password" name="token" placeholder="Admin token" required>
+  <button type="submit">WIPE ALL ITEMS</button>
+</form>
+
+
+  <p><a href="{{ url_for('home') }}">Back to home</a></p>
+</body>
+</html>
