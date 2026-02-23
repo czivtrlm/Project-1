@@ -29,5 +29,3 @@ handlers:
 
 env_variables:
   GOOGLE_CLOUD_PROJECT: "zivs-project-485619"
-  BUCKET_NAME: "wkwktangshi"
-  ADMIN_TOKEN: "xP/59kN94^/jAqR"

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Admin: Delete Posts{% endblock %}
+
+{% block content %}
+  <h2>Admin: Delete Posts</h2>
+  <p>This page requires the password on every action (no session).</p>
+
+  {% if items %}
+    {% for item in items %}
+      <div style="border:1px solid #ddd; padding:10px; margin:10px 0;">
+        <strong>{{ item.name }}</strong>
+        {% if item.created_at %}<small> • {{ item.created_at | time_ago }}</small>{% endif %}
+
+        {% if item.image_url %}
+          <div><img src="{{ item.image_url }}" alt="post image" style="max-width:220px; height:auto;"></div>
+        {% endif %}
+
+        {% if item.caption %}<div><em>{{ item.caption }}</em></div>{% endif %}
+        <div>{{ item.description | truncate(120) }}</div>
+
+        <form method="POST"
+              action="{{ url_for('admin_delete', item_id=item.id) }}"
+              onsubmit="return confirm('Delete this post?');">
+          <input type="hidden" name="password" value="{{ pw }}">
+          <button type="submit">Delete</button>
+        </form>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No posts.</p>
+  {% endif %}
+{% endblock %}

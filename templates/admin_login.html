@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+
+{% block content %}
+  <h2>Admin Login</h2>
+
+  <form method="POST" action="{{ url_for('admin_posts') }}">
+    <label for="password">Admin password</label><br>
+    <input id="password" name="password" type="password" required>
+    <button type="submit">Enter</button>
+  </form>
+
+  <p><a href="{{ url_for('home') }}">Back to home</a></p>
+{% endblock %}

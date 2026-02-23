@@ -36,8 +36,6 @@
         {% if featured.caption %}
           <p><em>{{ featured.caption }}</em></p>
         {% endif %}
-
-        <p>{{ featured.description | truncate(180) }}</p>
       </article>
     {% endif %}
 
@@ -62,8 +60,6 @@
               {% if item.caption %}
                 <p><em>{{ item.caption }}</em></p>
               {% endif %}
-
-              <p>{{ item.description | truncate(120) }}</p>
             </article>
           {% endif %}
         {% endfor %}

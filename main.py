@@ -3,9 +3,11 @@ from datetime import datetime, timezone
 import os, uuid
 from werkzeug.utils import secure_filename
 from google.cloud import datastore, storage
+from dotenv import load_dotenv
 
-ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "")
-BUCKET_NAME = "wkwktangshi"
+load_dotenv()
+ADMIN_PASSWORD = os.environ.get("ADMIN_TOKEN", "")
+BUCKET_NAME = os.environ.get("BUCKET_NAME", "")
 app = Flask(__name__)
 datastore_client = datastore.Client()
 storage_client = storage.Client()
@@ -126,26 +128,54 @@ def view_item(item_id):
 
 @app.route("/admin", methods=["GET"])
 def admin_page():
-    if not app.debug:
-        return "Not allowed", 403
-    return render_template("admin.html")
+    # if not app.debug:
+    #     return "Not allowed", 403
+    return render_template("admin_login.html")
 
-@app.route("/admin/wipe", methods=["POST"])
-def wipe_items():
-    if not app.debug:
-        return "Not allowed", 403
+def check_admin_password(pw: str) -> bool:
+    return bool(ADMIN_PASSWORD) and pw == ADMIN_PASSWORD
 
-    token = request.form.get("token", "")
-    if token != ADMIN_TOKEN:
-        return "Forbidden", 403
+@app.route("/admin/posts", methods=["POST"])
+def admin_posts():
+    # user submits password -> if correct, show delete page
+    pw = request.form.get("password", "")
+    if not check_admin_password(pw):
+        return "Wrong password", 403
 
     query = datastore_client.query(kind="Item")
-    query.keys_only()
-    keys = list(query.fetch())
-    if keys:
-        datastore_client.delete_multi(keys)
+    query.order = ["-created_at"]
 
-    return redirect(url_for("admin_page"))
+    items = []
+    for entity in query.fetch():
+        item = dict(entity)
+        item["id"] = entity.key.id
+        items.append(item)
+
+    # pass password along so delete forms can include it
+    return render_template("admin_posts.html", items=items, pw=pw)
+
+@app.route("/admin/delete/<int:item_id>", methods=["POST"])
+def admin_delete(item_id):
+    pw = request.form.get("password", "")
+    if not check_admin_password(pw):
+        return "Wrong password", 403
+
+    key = datastore_client.key("Item", item_id)
+    datastore_client.delete(key)
+
+    # After delete, show posts page again:
+    # (We must re-query and re-render because we aren't using sessions)
+    query = datastore_client.query(kind="Item")
+    query.order = ["-created_at"]
+
+    items = []
+    for entity in query.fetch():
+        item = dict(entity)
+        item["id"] = entity.key.id
+        items.append(item)
+
+    return render_template("admin_posts.html", items=items, pw=pw)
+
 
 @app.route("/create", methods=["GET"])
 def create_page():

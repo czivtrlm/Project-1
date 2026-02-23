@@ -2,33 +2,54 @@
 {% block title %}Create{% endblock %}
 
 {% block content %}
-  <h2>Post a meme log</h2>
+  <h2>Create a post</h2>
 
-  <form method="POST"
-        action="{{ url_for('create') }}"
-        enctype="multipart/form-data"
-        class="form-grid">
+  <article class="post">
+    <form method="POST"
+          action="{{ url_for('create') }}"
+          enctype="multipart/form-data">
 
-    <div>
-      <label for="name">Title</label>
-      <input type="text" id="name" name="name" required>
-    </div>
+      <div class="field">
+        <label for="name"><strong>Title</strong></label><br>
+        <input id="name" name="name" type="text" required placeholder="Short title">
+      </div>
 
-    <div>
-      <label for="caption">Caption</label>
-      <input type="text" id="caption" name="caption" placeholder="Short one-liner (optional)">
-    </div>
+      <div class="field">
+        <label for="caption"><strong>Caption</strong></label><br>
+        <input id="caption" name="caption" type="text" placeholder="Brief Description">
+      </div>
 
-    <div>
-      <label for="description">Description</label>
-      <textarea id="description" name="description" rows="10" required></textarea>
-    </div>
+      <div class="field">
+        <label for="description"><strong>Description</strong></label><br>
+        <textarea id="description" name="description" rows="10" required
+                  placeholder="Full description here..."></textarea>
+      </div>
 
-    <div>
-      <label for="photo">Photo (optional)</label>
-      <input type="file" id="photo" name="photo" accept="image/*">
-    </div>
+      <div class="field">
+        <label for="photo"><strong>Photo</strong> (optional)</label><br>
+        <input id="photo" name="photo" type="file" accept="image/*">
+      </div>
 
-    <button type="submit">Save</button>
-  </form>
+      <div class="actions">
+        <button type="submit">Post</button>
+        <a href="{{ url_for('home') }}">Cancel</a>
+      </div>
+    </form>
+  </article>
+
+  <style>
+    /* Keep it consistent with your simple post style */
+    .field { margin: 12px 0; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 14px;
+    }
+  </style>
 {% endblock %}

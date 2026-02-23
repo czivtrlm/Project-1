@@ -7,7 +7,11 @@
 
   <style>
     /* Layout only: no fancy colors/shapes */
-    body { margin: 0; font-family: Arial, sans-serif; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #eee;
+    }
 
     /* Top bar */
     .topbar {
@@ -71,7 +75,8 @@
       .search { width: 100%; max-width: none; }
     }
   .feed-grid { display: grid; gap: 12px; }
-  .post { padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+  .post { padding: 12px; border: 1px solid #ddd; border-radius: 8px;       background: #fff;
+}
   .post-header { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
   .meta { font-size: 12px; opacity: 0.7; }
 
@@ -112,7 +117,7 @@
       <!-- optional: keep or delete -->
       <div class="search">
         <form method="GET" action="{{ url_for('home') }}">
-          <input type="text" name="q" placeholder="Search (later)" />
+          <input type="text" name="q" placeholder="Search" />
         </form>
       </div>
     </div>
